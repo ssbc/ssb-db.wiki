@@ -1,4 +1,6 @@
-After the [[Secure Handshake|Protocol-SecureHandshake]] has been established, the client will need to talk to the server. It does this by encoding requests into a binary format using the [packet-stream-codec](https://github.com/dominictarr/packet-stream-codec). A request has the following JSON format, e.g.
+After the [[Secure Handshake|Protocol-SecureHandshake]] has been established, the client will need to talk to the server. It does this by encoding requests into a binary format using the [packet-stream-codec](https://github.com/dominictarr/packet-stream-codec).
+
+A request has the following JSON format, e.g.
 
     { req: 1, stream: true, end: false, value: {}, length: 150, type: 2 }
 
