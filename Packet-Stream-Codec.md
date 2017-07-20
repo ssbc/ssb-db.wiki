@@ -50,3 +50,34 @@ A request has the following JSON format, e.g.
     <td valign="top"><i>The type of value you are sending</i><br /><br />0 = buffer<br />1 = string<br />2 = JSON</td>
 </tr>
 </table>
+
+The JSON will then be encoded into the following, 2-part, binary format.
+
+1. The packet header, which is a 9-byte buffer, as shown below.
+
+<table>
+<tr>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+    <th>5</th>
+    <th>6</th>
+    <th>7</th>
+    <th>8</th>
+    <th>9</th>
+</tr>
+<tr>
+    <td>The stream / end / type flags</td>
+    <td colspan="4">The length of the value</td>
+    <td colspan="4">The request identifier</td>
+</tr>
+</table>
+
+The flags in byte 1 are stored as an integer using this bitwise operation.
+
+    json.stream << 3 | json.end << 2 | json.type
+
+2. The packet body, which is just the value property.
+
+TODO: Add a description on how the packet header and body is encrypted before transport.
