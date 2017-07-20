@@ -78,6 +78,6 @@ The flags in byte 1 are stored as an integer using this bitwise operation.
 
     json.stream << 3 | json.end << 2 | json.type
 
-2. The packet body, which is just the <i>json.value</i> property.
+2. The packet body, which is just the <i>json.value</i> property encoded as a buffer.
 
 TODO: Add a description on how the packet header and body is encrypted before transport.
